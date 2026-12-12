@@ -72,6 +72,8 @@ publishMods {
 
 	curseforge {
 		projectId = "1490074"
+		clientRequired = true
+		serverRequired = true
 		accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
 		minecraftVersions.add("26.4")
 	}
