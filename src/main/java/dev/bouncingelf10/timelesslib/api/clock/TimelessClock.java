@@ -8,7 +8,7 @@ public final class TimelessClock {
     private static long delta = 0;
     private static boolean paused = false;
 
-    public static void update() {
+    public static synchronized void update() {
         long now = System.nanoTime();
 
         if (!TimelessFabricHelper.shouldAdvanceTime()) {

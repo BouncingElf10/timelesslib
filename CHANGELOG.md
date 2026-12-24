@@ -1,1 +1,13 @@
-Fixed clamping issue with easings
+Fixed a bunch of bugs:
+- startIfAbsent on cooldowns threw an exception if the cooldown wasn't active yet
+- speed() on timelines was applied twice, so speed(2) played at 4x. If you picked a speed by eye, square it to get the old look back (0.6 -> 0.36)
+- Vec3 channels ignored the default easing and interpolation of the timeline
+- play() on a finished timeline ended right away, it starts over now
+- runNow() on a sequence ran the later steps twice, and on a countdown it made it tick twice as often
+- Pausing a sequence from inside one of its steps did nothing
+- Tasks and countdowns kept running after the server stopped, and countdowns could keep a dedicated server from closing
+- Exceptions in scheduler tasks are logged
+- TimeFormat.COMPACT showed milliseconds, and DEBUG showed the wrong microseconds
+- TimeParser read "10 microseconds" as 10 minutes
+- Fixed schedulers and countdowns crashing on 1.20.5 and 1.20.6
+- Fixed displayNearbyUsers(player, ...) crashing on 1.21.9 and up

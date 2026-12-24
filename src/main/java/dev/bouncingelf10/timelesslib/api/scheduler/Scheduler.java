@@ -32,8 +32,8 @@ abstract class Scheduler<T> {
     public static class Config {
         public int poolSize = Math.max(1, Runtime.getRuntime().availableProcessors());
         public ThreadFactory threadFactory = Executors.defaultThreadFactory();
-        public boolean daemonThreads = false;
-        public ErrorHandler errorHandler = (taskId, t) -> {};
+        public boolean daemonThreads = true;
+        public ErrorHandler errorHandler = (taskId, t) -> TimelessLib.LOGGER.error("Error in scheduled task {}", taskId, t);
     }
 
     public interface ErrorHandler {
@@ -85,7 +85,7 @@ abstract class Scheduler<T> {
     }
 
     static ResourceLocation randomId() {
-        return ResourceLocation.fromNamespaceAndPath(AUTO_ID_NAMESPACE, UUID.randomUUID().toString());
+        return ResourceLocation.tryBuild(AUTO_ID_NAMESPACE, UUID.randomUUID().toString());
     }
 
     /**
@@ -307,6 +307,7 @@ abstract class Scheduler<T> {
         private void scheduleNext() {
             if (cancelled.get()) return;
 
+            if (future != null) future.cancel(false);
             long delay = Math.max(0L, nextRunNanos.get() - now());
             future = executor.schedule(this::runTask, delay, TimeUnit.NANOSECONDS);
         }

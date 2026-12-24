@@ -39,7 +39,11 @@ abstract class CountdownManager<T> {
         Objects.requireNonNull(access, "Managers can only be constructed by TimelessLib");
         this.contextProvider = Objects.requireNonNull(contextProvider, "contextProvider");
         this.mainThreadDispatcher = detectDispatcher(contextProvider);
-        this.executor = new ScheduledThreadPoolExecutor(poolSize);
+        this.executor = new ScheduledThreadPoolExecutor(poolSize, r -> {
+            Thread thread = new Thread(r, "TimelessLib Countdown");
+            thread.setDaemon(true);
+            return thread;
+        });
         this.executor.setRemoveOnCancelPolicy(true);
     }
 
@@ -65,7 +69,7 @@ abstract class CountdownManager<T> {
     }
 
     static ResourceLocation randomId() {
-        return ResourceLocation.fromNamespaceAndPath(AUTO_ID_NAMESPACE, UUID.randomUUID().toString());
+        return ResourceLocation.tryBuild(AUTO_ID_NAMESPACE, UUID.randomUUID().toString());
     }
 
     /**

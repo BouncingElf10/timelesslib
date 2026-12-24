@@ -25,7 +25,7 @@ Download on [Modrinth](https://modrinth.com/mod/timelesslib) and CurseForge
 - Duration class that includes ticks
 
 ## Installation (for developers)
-Add these to your project (no dependencies needed!)
+Add these to your project (the only dependency is Fabric API)
 ### repositories (build.gradle)
 ```gradle
 repositories {
@@ -43,6 +43,7 @@ dependencies {
     modImplementation "maven.modrinth:timelesslib:${project.timelesslib_version}"
 }
 ```
+On Minecraft 26.1 and up use `implementation` instead of `modImplementation`, since the game isn't obfuscated anymore.
 
 ### gradle.properties
 
@@ -55,11 +56,15 @@ You can check the version of timelesslib on the versions tab or in the dropdown 
 
 | TimelessLib Version              | Minecraft Versions           | Loader |
 | -------------------------------- | ---------------------------- | ------ |
-| **2.0.1-fabric-1.20.5-1.21.11**  | 1.20.5–1.21.11               | Fabric |
-| **2.0.1-fabric-1.19.3-1.20.4**  | 1.20–1.20.4 / 1.19.3–1.19.4  | Fabric |
-| **2.0.1-fabric-1.19-1.19.2**    | 1.19–1.19.2                  | Fabric |
-| **2.0.1-fabric-1.17-1.18.2**    | 1.18.x / 1.17.x              | Fabric |
-| **2.0.1-fabric-1.14-1.16.5**    | 1.16.x / 1.15.x / 1.14.x     | Fabric |
+| **2.0.2-fabric-26.4**            | 26.4                         | Fabric |
+| **2.0.2-fabric-26.3**            | 26.3                         | Fabric |
+| **2.0.2-fabric-26.2**            | 26.2                         | Fabric |
+| **2.0.2-fabric-26.1**            | 26.1–26.1.2                  | Fabric |
+| **2.0.2-fabric-1.20.5-1.21.11**  | 1.21–1.21.11 / 1.20.5–1.20.6 | Fabric |
+| **2.0.2-fabric-1.19.3-1.20.4**   | 1.20–1.20.4 / 1.19.3–1.19.4  | Fabric |
+| **2.0.2-fabric-1.19-1.19.2**     | 1.19–1.19.2                  | Fabric |
+| **2.0.2-fabric-1.17-1.18.2**     | 1.18.x / 1.17.x              | Fabric |
+| **2.0.2-fabric-1.14-1.16.5**     | 1.16.x / 1.15.x / 1.14.x     | Fabric |
 
 </details>
 

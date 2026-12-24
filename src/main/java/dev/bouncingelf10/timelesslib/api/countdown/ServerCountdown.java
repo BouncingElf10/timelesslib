@@ -44,11 +44,11 @@ public final class ServerCountdown extends Countdown<MinecraftServer, ServerCoun
     }
 
     public ServerCountdown displayNearbyUsers(ServerPlayer player, float radius) {
-        return displayNearbyUsers(player.position(), radius);
+        return displayNearbyUsers(player.getX(), player.getY(), player.getZ(), radius);
     }
 
     public ServerCountdown displayNearbyUsers(ServerPlayer player, float radius, TimeFormat timeFormat, String prefix, String suffix) {
-        return displayNearbyUsers(player.position(), radius, timeFormat, prefix, suffix);
+        return displayNearbyUsers(player.getX(), player.getY(), player.getZ(), radius, timeFormat, prefix, suffix);
     }
 
     public ServerCountdown displayNearbyUsers(BlockPos blockPos, float radius) {
