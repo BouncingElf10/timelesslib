@@ -57,9 +57,10 @@ abstract class AbstractCooldownManager {
      */
     public Cooldown startIfAbsent(UUID owner, ResourceLocation key, Duration duration, TimeSource timeSource) {
         UUID normalized = normalizeOwner(owner);
-        return activeCooldowns
-                .computeIfAbsent(normalized, o -> new ConcurrentHashMap<>())
-                .computeIfAbsent(key, k -> startCooldownInternal(normalized, key, duration, timeSource));
+        Map<ResourceLocation, Cooldown> ownerCooldowns = activeCooldowns.get(normalized);
+        Cooldown existing = ownerCooldowns == null ? null : ownerCooldowns.get(key);
+        if (existing != null && !existing.isReady()) return existing;
+        return startCooldown(normalized, key, duration, timeSource);
     }
 
     /**
@@ -72,7 +73,9 @@ abstract class AbstractCooldownManager {
     public boolean isReady(UUID owner, ResourceLocation key) {
         UUID normalized = normalizeOwner(owner);
         Map<ResourceLocation, Cooldown> ownerCooldowns = activeCooldowns.get(normalized);
-        return ownerCooldowns == null || !ownerCooldowns.containsKey(key);
+        if (ownerCooldowns == null) return true;
+        Cooldown cooldown = ownerCooldowns.get(key);
+        return cooldown == null || cooldown.isReady();
     }
 
     public Duration remaining(UUID owner, ResourceLocation key) {
