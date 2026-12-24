@@ -84,8 +84,13 @@ public class AnimationTimeline {
 
     public void play() {
         if (!isPlaying) {
+            if (isFinished) {
+                currentTimeSeconds = 0.0;
+                playDirection = 1;
+            }
             isPlaying = true;
             isFinished = false;
+            lastTimelineNanoTime = timeSource.now();
             onStartCallbacks.forEach(Runnable::run);
         }
     }
@@ -126,6 +131,7 @@ public class AnimationTimeline {
      */
     public void seek(double seconds) {
         currentTimeSeconds = Math.max(0.0, Math.min(getDurationSeconds(), seconds));
+        isFinished = false;
     }
 
     /**
@@ -228,7 +234,7 @@ public class AnimationTimeline {
         lastTimelineNanoTime = now;
         if (!isPlaying) return 0.0;
         if (timeSource == TimeSources.GAME_TIME && TimelessClock.isPaused()) return 0.0;
-        return delta * playbackSpeed;
+        return delta;
     }
 
     /**
