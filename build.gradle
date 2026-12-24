@@ -56,7 +56,7 @@ publishMods {
 	additionalFiles.from(tasks.sourcesJar.archiveFile)
 	additionalFiles.from(tasks.javadocJar.archiveFile)
 
-	changelog = "Fixed clamping issue with easings"
+	changelog = file("CHANGELOG.md").text
 	type = STABLE
 	modLoaders.add("fabric")
 
@@ -68,6 +68,8 @@ publishMods {
 
 	curseforge {
 		projectId = "1490074"
+		clientRequired = true
+		serverRequired = true
 		accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
 		minecraftVersions.add("26.2")
 	}

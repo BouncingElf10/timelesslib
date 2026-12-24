@@ -84,6 +84,10 @@ public class AnimationTimeline {
 
     public void play() {
         if (!isPlaying) {
+            if (isFinished) {
+                currentTimeSeconds = 0.0;
+                playDirection = 1;
+            }
             isPlaying = true;
             isFinished = false;
             lastTimelineNanoTime = timeSource.now();
@@ -127,6 +131,7 @@ public class AnimationTimeline {
      */
     public void seek(double seconds) {
         currentTimeSeconds = Math.max(0.0, Math.min(getDurationSeconds(), seconds));
+        isFinished = false;
     }
 
     /**
@@ -230,7 +235,7 @@ public class AnimationTimeline {
         long now = timeSource.now();
         double delta = (now - lastTimelineNanoTime) / 1e9;
         lastTimelineNanoTime = now;
-        return delta * playbackSpeed;
+        return delta;
     }
 
     /**
