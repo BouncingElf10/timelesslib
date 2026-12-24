@@ -11,8 +11,8 @@ import java.util.function.Consumer;
 public class ChannelVec3 {
     private final String name;
     private final List<KeyframeVec3> keyframes = new ArrayList<>();
-    private Interpolation defaultInterpolation = Interpolation.EASE;
-    private Easing defaultEasing = Easing.LINEAR;
+    private Interpolation defaultInterpolation = null;
+    private Easing defaultEasing = null;
     private Consumer<Vec3> boundConsumer = vec -> {};
 
     ChannelVec3(String name) {
