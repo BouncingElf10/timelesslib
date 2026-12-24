@@ -46,7 +46,7 @@ public final class TimeFormatter {
         if (components.hours > 0) output.append(components.hours).append("h ");
         if (components.minutes > 0) output.append(components.minutes).append("m ");
         if (components.seconds > 0) output.append(components.seconds).append("s ");
-        if (components.millis > 0) output.append(components.millis).append("ms ");
+        if (components.millis > 0 && minUnit.toNanos() < DurationUnit.SECONDS.toNanos()) output.append(components.millis).append("ms ");
 
         if (output.length() == 0) {
             output.append("0").append(getUnitSuffix(minUnit));

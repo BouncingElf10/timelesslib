@@ -100,7 +100,7 @@ public enum TimeFormat {
     DEBUG {
         @Override public String apply(long nanos) {
             TimeComponents components = new TimeComponents(nanos);
-            long microseconds = (nanos % 1_000_000_000L) / 1_000L;
+            long microseconds = (nanos % 1_000_000L) / 1_000L;
             long remainingNanos = nanos % 1_000L;
 
             return String.format(

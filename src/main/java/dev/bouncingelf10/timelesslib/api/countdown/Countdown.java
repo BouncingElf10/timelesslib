@@ -72,6 +72,7 @@ public abstract class Countdown<T, SELF extends Countdown<T, SELF>> implements T
         long remainingNanos = Math.max(0L, endTimeNanos - timeSource.now());
         long delayNanos = Math.min(tickNanos, remainingNanos);
 
+        if (scheduledTask != null) scheduledTask.cancel(false);
         scheduledTask = manager.executor.schedule(() -> {
             T context = manager.contextProvider.get();
             if (context == null) {
@@ -161,7 +162,7 @@ public abstract class Countdown<T, SELF extends Countdown<T, SELF>> implements T
      */
     @Override
     public boolean cancel() {
-        if (cancelled.getAndSet(true)) return false;
+        if (finished.get() || cancelled.getAndSet(true)) return false;
         if (scheduledTask != null) scheduledTask.cancel(false);
         manager.countdowns.remove(id);
         return true;

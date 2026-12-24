@@ -38,6 +38,8 @@ public class TimelessLib implements ModInitializer {
 
 		ServerLifecycleEvents.SERVER_STOPPED.register(server ->  {
 			LOGGER.info("TimelessLib Stopped for Server");
+			if (scheduler != null) scheduler.shutdown();
+			if (countdowns != null) countdowns.shutdown();
 			TimelessLib.server = null;
 			scheduler = null;
 			countdowns = null;

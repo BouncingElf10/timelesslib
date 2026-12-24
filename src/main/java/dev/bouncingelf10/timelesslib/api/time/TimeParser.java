@@ -8,14 +8,15 @@ public class TimeParser {
     private TimeParser() {}
 
     private static final String UNIT_PATTERN =
-            "ns|μs|us|ms|s|sec|secs|second|seconds|"
+            "ns|nanosecond|nanoseconds|μs|us|microsecond|microseconds|ms|millisecond|milliseconds|"
+                    + "s|sec|secs|second|seconds|"
                     + "m|min|mins|minute|minutes|"
                     + "h|hr|hrs|hour|hours|"
                     + "d|day|days|"
                     + "t|tick|ticks";
 
     private static final Pattern DURATION_PATTERN = Pattern.compile(
-            "(\\d+(?:\\.\\d+)?)\\s*(" + UNIT_PATTERN + ")",
+            "(\\d+(?:\\.\\d+)?)\\s*(" + UNIT_PATTERN + ")(?![a-zμ])",
             Pattern.CASE_INSENSITIVE
     );
 
@@ -59,13 +60,19 @@ public class TimeParser {
         DurationUnit durUnit;
         switch (unit) {
             case "ns":
+            case "nanosecond":
+            case "nanoseconds":
                 durUnit = DurationUnit.NANOSECONDS;
                 break;
             case "μs":
             case "us":
+            case "microsecond":
+            case "microseconds":
                 durUnit = DurationUnit.MICROSECONDS;
                 break;
             case "ms":
+            case "millisecond":
+            case "milliseconds":
                 durUnit = DurationUnit.MILLISECONDS;
                 break;
             case "s":

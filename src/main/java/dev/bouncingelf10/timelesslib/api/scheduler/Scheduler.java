@@ -13,6 +13,7 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
+import java.util.logging.Level;
 
 /**
  * Shared task-scheduling engine backing {@link dev.bouncingelf10.timelesslib.api.scheduler.ServerScheduler}
@@ -32,8 +33,8 @@ abstract class Scheduler<T> {
     public static class Config {
         public int poolSize = Math.max(1, Runtime.getRuntime().availableProcessors());
         public ThreadFactory threadFactory = Executors.defaultThreadFactory();
-        public boolean daemonThreads = false;
-        public ErrorHandler errorHandler = (taskId, t) -> {};
+        public boolean daemonThreads = true;
+        public ErrorHandler errorHandler = (taskId, t) -> TimelessLib.LOGGER.log(Level.SEVERE, "Error in scheduled task " + taskId, t);
     }
 
     public interface ErrorHandler {
@@ -307,6 +308,7 @@ abstract class Scheduler<T> {
         private void scheduleNext() {
             if (cancelled.get()) return;
 
+            if (future != null) future.cancel(false);
             long delay = Math.max(0L, nextRunNanos.get() - now());
             future = executor.schedule(this::runTask, delay, TimeUnit.NANOSECONDS);
         }
