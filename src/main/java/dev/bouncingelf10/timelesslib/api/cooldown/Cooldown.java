@@ -35,12 +35,12 @@ public final class Cooldown {
     /**
      * @return remaining time before this cooldown is ready. Zero if already ready.
      */
-    public Duration remaining() { return remainingSupplier.get(); }
+    public Duration remaining() { return isReady() ? Duration.zero() : remainingSupplier.get(); }
 
     /**
      * @return progress from 0.0 (just started) to 1.0 (ready).
      */
-    public double progress() { return progressSupplier.get(); }
+    public double progress() { return isReady() ? 1.0 : progressSupplier.get(); }
 
     /**
      * Cancels this cooldown early, making it immediately ready.
