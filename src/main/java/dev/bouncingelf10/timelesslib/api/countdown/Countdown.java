@@ -25,6 +25,8 @@ import java.util.function.Consumer;
  * @param <SELF> Concrete subtype, so builder-style methods return the right type. See {@link ServerCountdown} / {@link ClientCountdown}.
  */
 public abstract class Countdown<T, SELF extends Countdown<T, SELF>> implements TaskHandle {
+    private static final long MIN_DELAY_NANOS = 1_000_000L;
+
     private final CountdownManager<T> manager;
 
     private final ResourceLocation id;
@@ -38,6 +40,7 @@ public abstract class Countdown<T, SELF extends Countdown<T, SELF>> implements T
     private final AtomicBoolean finished = new AtomicBoolean(false);
 
     private volatile long endTimeNanos;
+    private volatile long lastTickNanos = Long.MIN_VALUE;
     private volatile long remainingOnPause = -1L;
     private volatile ScheduledFuture<?> scheduledTask;
 
@@ -70,7 +73,7 @@ public abstract class Countdown<T, SELF extends Countdown<T, SELF>> implements T
         if (cancelled.get() || finished.get()) return;
 
         long remainingNanos = Math.max(0L, endTimeNanos - timeSource.now());
-        long delayNanos = Math.min(tickNanos, remainingNanos);
+        long delayNanos = Math.max(MIN_DELAY_NANOS, Math.min(tickNanos, remainingNanos));
 
         if (scheduledTask != null) scheduledTask.cancel(false);
         scheduledTask = manager.executor.schedule(() -> {
@@ -96,6 +99,12 @@ public abstract class Countdown<T, SELF extends Countdown<T, SELF>> implements T
         if (cancelled.get() || finished.get() || paused.get()) return;
 
         long now = timeSource.now();
+        // game time only moves once per tick or frame, and not at all while paused
+        if (now == lastTickNanos) {
+            scheduleNextTick();
+            return;
+        }
+        lastTickNanos = now;
         long remainingNanos = Math.max(0L, endTimeNanos - now);
         Duration remainingDuration = Duration.ofNanos(remainingNanos);
 
