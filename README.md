@@ -56,7 +56,7 @@ You can check the version of timelesslib on the versions tab or in the dropdown 
 
 | TimelessLib Version              | Minecraft Versions           | Loader |
 | -------------------------------- | ---------------------------- | ------ |
-| **2.0.3-fabric-26.4**            | 26.4                         | Fabric |
+| **2.0.4-fabric-26.4**            | 26.4–26.4.1                  | Fabric |
 | **2.0.3-fabric-26.3**            | 26.3                         | Fabric |
 | **2.0.3-fabric-26.2**            | 26.2                         | Fabric |
 | **2.0.3-fabric-26.1**            | 26.1–26.1.2                  | Fabric |

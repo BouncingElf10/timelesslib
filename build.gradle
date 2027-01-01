@@ -68,6 +68,7 @@ publishMods {
 		projectId = "vKDSSPpv"
 		accessToken = providers.environmentVariable("MODRINTH_TOKEN")
 		minecraftVersions.add("26.4")
+		minecraftVersions.add("26.4.1")
 	}
 
 	curseforge {
@@ -76,6 +77,7 @@ publishMods {
 		serverRequired = true
 		accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
 		minecraftVersions.add("26.4")
+		minecraftVersions.add("26.4.1")
 	}
 }
 
